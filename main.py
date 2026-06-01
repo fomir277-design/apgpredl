@@ -1156,10 +1156,18 @@ async def main():
     asyncio.create_task(start_web_server())
 
     # Инициализация Главного Мастер-Бот Интерфейса
+# Инициализация Главного Мастер-Бот Интерфейса
     if BOT_TOKEN:
         logger.info("Авторизация Мастер-Терминала…")
         try:
-            bot_client = Client(name="master_bot_v2", api_id=int(API_ID), api_hash=API_HASH, bot_token=BOT_TOKEN, workdir=SESSIONS_DIR)
+            # ВАЖНО: Изменили name на "master_bot_test", чтобы создать новую чистую сессию
+            bot_client = Client(
+                name="master_bot_test", 
+                api_id=int(API_ID), 
+                api_hash=API_HASH, 
+                bot_token=BOT_TOKEN, 
+                workdir=SESSIONS_DIR
+            )
             setup_bot_handlers(bot_client)
             await bot_client.start()
             MASTER_BOT = bot_client
