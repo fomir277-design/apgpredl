@@ -1,0 +1,7 @@
+pyrogram
+tgcrypto
+aiosqlite
+loguru
+apscheduler
+aiohttp
+pytz
