@@ -417,6 +417,10 @@ async def handle_bot_message(client: Client, message: Message):
 # ──────────────────────────────────────────────
 async def launch_userbot_instance(session_name):
     if session_name in active_clients:
+        if session_name in ["master_bot_v2", "master_bot_test"]: # ДОБАВЬ ЭТУ СТРОКУ
+            return
+        if session_name in active_clients:
+            return
         return
     try:
         client = Client(name=session_name, workdir=SESSIONS_DIR, api_id=int(API_ID), api_hash=API_HASH, plugins=None)
@@ -534,10 +538,13 @@ def setup_bot_handlers(bot: Client):
             f"• Добавлена система мульти-селектора для массового управления\n\n"
             f"🌐 Кнопка веб-интерфейса настроек добавлена в левый угол панели ввода."
         )
-        # Получаем URL для Web App из настроек окружения или ставим заглушку локального хоста Railway
-        web_url = os.environ.get("WEB_APP_URL", "http://localhost:8080")
+        # Получаем URL из ENV, если он пуст - ставим заглушку https, чтобы Telegram не ругался
+        raw_url = os.environ.get("WEB_APP_URL", "https://google.com")
+        if not raw_url.startswith("https://"):
+            raw_url = "https://google.com" # Безопасная заглушка
+
         kb = ReplyKeyboardMarkup(
-            [[KeyboardButton("🌐 Открыть Web App", web_app=WebAppInfo(url=web_url))]],
+            [[KeyboardButton("🌐 Открыть Web App", web_app=WebAppInfo(url=raw_url))]],
             resize_keyboard=True
         )
         await m.reply_text(welcome_text, reply_markup=kb)
