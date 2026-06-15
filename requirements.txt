@@ -1,7 +1,3 @@
-pyrogram
-tgcrypto
-aiosqlite
-loguru
-apscheduler
-aiohttp
+dotenv
 pytz
+pyrogram
